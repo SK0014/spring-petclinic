@@ -67,6 +67,7 @@ class PetController {
 	@ModelAttribute("owner")
 	public Owner findOwner(@PathVariable("ownerId") int ownerId) {
 		Optional<Owner> optionalOwner = this.owners.findById(ownerId);
+		System.out.println("Adding Duplicate-1");
 		Owner owner = optionalOwner.orElseThrow(() -> new IllegalArgumentException(
 				"Owner not found with id: " + ownerId + ". Please ensure the ID is correct "));
 		return owner;
@@ -79,6 +80,7 @@ class PetController {
 		if (petId == null) {
 			return new Pet();
 		}
+		System.out.println("Adding Duplicate-1");
 
 		Optional<Owner> optionalOwner = this.owners.findById(ownerId);
 		Owner owner = optionalOwner.orElseThrow(() -> new IllegalArgumentException(
@@ -100,6 +102,7 @@ class PetController {
 	public String initCreationForm(Owner owner, ModelMap model) {
 		Pet pet = new Pet();
 		owner.addPet(pet);
+		System.out.println("Adding Duplicate-1");
 		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 	}
 
@@ -118,6 +121,7 @@ class PetController {
 		if (result.hasErrors()) {
 			return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 		}
+		System.out.println("Adding Duplicate-1");
 
 		owner.addPet(pet);
 		this.owners.save(owner);
@@ -127,6 +131,7 @@ class PetController {
 
 	@GetMapping("/pets/{petId}/edit")
 	public String initUpdateForm() {
+		System.out.println("Adding Duplicate-1");
 		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 	}
 
